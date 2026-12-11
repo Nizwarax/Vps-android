@@ -374,7 +374,7 @@ class ServerController(private val ctx: Context) {
     }
 
     fun exportLogs(): String = buildString {
-        appendLine("AndroidVPS diagnostics")
+        appendLine("MORP VPS diagnostics")
         appendLine("phase=${_state.value.phase}")
         appendLine("stack=${_state.value.stackInstalled} running=${_state.value.running}")
         appendLine("ip=${_state.value.localIp}")

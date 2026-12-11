@@ -68,7 +68,7 @@ class HealthMonitor(private val projects: ProjectManager) {
                 val request = Request.Builder()
                     .url("http://127.0.0.1:$port/")
                     .header("Connection", "close")
-                    .header("User-Agent", "AndroidVPS-health")
+                    .header("User-Agent", "Vps-android-health")
                     .build()
                 client.newCall(request).execute().use { response ->
                     ProjectHealth(

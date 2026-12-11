@@ -1,4 +1,4 @@
-# AndroidVPS
+# Vps-android
 
 A Debian server that lives inside an Android app. No root, no Termux, no aaPanel.
 
@@ -62,7 +62,7 @@ A Debian server that lives inside an Android app. No root, no Termux, no aaPanel
 Download the APK from [Releases](https://github.com/Nizwarax/Vps-android/releases)
 and sideload it, or build it yourself.
 
-Releases from v0.6.0 are signed with the AndroidVPS release key. If you are on a
+Releases from v0.6.0 are signed with the Vps-android release key. If you are on a
 debug-signed build (v0.5.0 or older), export a project backup, uninstall the app, then
 install v0.6.0. Uninstalling deletes Debian, projects, and databases.
 

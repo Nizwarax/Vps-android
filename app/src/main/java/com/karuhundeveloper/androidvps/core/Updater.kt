@@ -173,7 +173,7 @@ class Updater(private val ctx: Context) {
     }
 
     private fun userAgent(): String =
-        "AndroidVPS/${currentVersion} (${ctx.packageName}; Android)"
+        "Vps-android/${currentVersion} (${ctx.packageName}; Android)"
 
     private fun bundledChangelog(): String = runCatching {
         ctx.assets.open("CHANGELOG.md").bufferedReader().use { it.readText() }

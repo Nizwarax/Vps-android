@@ -1,7 +1,7 @@
 # Cloudflare Tunnel
 
 The tunnel lets you publish a service on the phone without opening a router port or owning a
-public IP. AndroidVPS bundles `cloudflared` and runs it as a supervised process. There are
+public IP. Vps-android bundles `cloudflared` and runs it as a supervised process. There are
 two independent pieces:
 
 1. **Connector token** — runs the tunnel on this phone.
@@ -15,7 +15,7 @@ add the API token to manage routes from the app.
 
 1. In Cloudflare Zero Trust, go to **Networks → Tunnels** and create a tunnel.
 2. Choose **Install connector** and copy the token after `--token`.
-3. In AndroidVPS, open **Tunnel**, paste the token into **Connector token**, and tap
+3. In Vps-android, open **Tunnel**, paste the token into **Connector token**, and tap
    **Save token**.
 4. Start the server. The connector status changes to **Running** when Cloudflare registers
    the connection.

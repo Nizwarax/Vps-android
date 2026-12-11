@@ -52,7 +52,7 @@ Use the tunnel or a reverse proxy for public HTTP/HTTPS.
 
 ## Background survival
 
-Android aggressively reclaims background processes. AndroidVPS uses:
+Android aggressively reclaims background processes. Vps-android uses:
 
 - a foreground service with a persistent notification;
 - a partial wake lock;

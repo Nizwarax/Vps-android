@@ -1,6 +1,6 @@
 # Backups and restore
 
-AndroidVPS can archive every project into one `.tar.gz` and restore it later. Settings →
+Vps-android can archive every project into one `.tar.gz` and restore it later. Settings →
 **Backups** has both actions.
 
 ## What is in a backup

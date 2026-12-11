@@ -1,5 +1,5 @@
 #!/bin/sh
-# AndroidVPS stack installer. Runs inside Debian under proot as fake root.
+# MORP VPS stack installer. Runs inside Debian under proot as fake root.
 set -e
 
 export DEBIAN_FRONTEND=noninteractive
@@ -79,7 +79,7 @@ header('Content-Type: text/html; charset=utf-8');
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AndroidVPS</title>
+<title>MORP VPS</title>
 <style>
   :root { color-scheme: dark; }
   body { margin:0; background:#0b0c0e; color:#f2f4f7; font:16px/1.6 system-ui,sans-serif;

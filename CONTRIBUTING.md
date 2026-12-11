@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. AndroidVPS is a small project with a strong constraint: everything
+Thanks for helping. Vps-android is a small project with a strong constraint: everything
 must work on an unrooted arm64 Android device, inside app-private storage, without systemd
 or Docker.
 

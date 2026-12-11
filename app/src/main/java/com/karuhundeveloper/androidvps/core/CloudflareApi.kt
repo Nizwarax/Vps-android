@@ -172,7 +172,7 @@ class CloudflareApi(private val token: String) {
         .put("content", "$tunnelId.cfargotunnel.com")
         .put("proxied", true)
         .put("ttl", 1)
-        .put("comment", "AndroidVPS")
+        .put("comment", "MORP VPS")
 
     private fun call(method: String, path: String, body: JSONObject? = null): JSONObject {
         val builder = Request.Builder()

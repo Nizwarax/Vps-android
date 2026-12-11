@@ -13,7 +13,7 @@ import java.io.File
  * through pipes. Line editing, colours and curses programs therefore behave normally.
  */
 class TerminalSession(private val proot: Proot, private val paths: Paths) {
-    private val _lines = MutableStateFlow(listOf("AndroidVPS terminal", ""))
+    private val _lines = MutableStateFlow(listOf("MORP VPS terminal", ""))
     val lines: StateFlow<List<String>> = _lines.asStateFlow()
 
     private val _running = MutableStateFlow(false)

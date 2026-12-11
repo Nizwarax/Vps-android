@@ -1,6 +1,6 @@
 # Scheduled jobs
 
-AndroidVPS runs cron commands inside Debian. Open **Services → Schedules** to manage them.
+Vps-android runs cron commands inside Debian. Open **Services → Schedules** to manage them.
 
 ## Create a job
 

@@ -184,7 +184,7 @@ fun SettingsScreen(state: ServerState, controller: ServerController) {
                         append(", ${bytes(result.bytes)}. Choose where to save it.")
                     }
                     backupBusy = false
-                    saveBackup.launch("androidvps-backup.tar.gz")
+                    saveBackup.launch("Vps-android-backup.tar.gz")
                 },
                 onFailure = {
                     backupBusy = false
@@ -339,7 +339,7 @@ fun SettingsScreen(state: ServerState, controller: ServerController) {
                 onClick = {
                     val intent = Intent(Intent.ACTION_SEND).apply {
                         type = "text/plain"
-                        putExtra(Intent.EXTRA_SUBJECT, "AndroidVPS diagnostics")
+                        putExtra(Intent.EXTRA_SUBJECT, "MORP VPS diagnostics")
                         putExtra(Intent.EXTRA_TEXT, controller.exportLogs())
                     }
                     runCatching {
@@ -362,7 +362,7 @@ fun SettingsScreen(state: ServerState, controller: ServerController) {
             )
             Spacer(Modifier.height(6.dp))
             Row {
-                TextButton(onClick = { exportManifest.launch("androidvps-projects.json") }) {
+                TextButton(onClick = { exportManifest.launch("Vps-android-projects.json") }) {
                     Text("Export", color = Accent)
                 }
                 TextButton(
@@ -588,7 +588,7 @@ fun SettingsScreen(state: ServerState, controller: ServerController) {
         SectionHeader("Updates")
         Panel {
             Text(
-                "AndroidVPS ${updater.currentVersion}",
+                "MORP VPS ${updater.currentVersion}",
                 style = MaterialTheme.typography.titleMedium,
                 color = TextPrimary,
             )
@@ -683,7 +683,7 @@ fun SettingsScreen(state: ServerState, controller: ServerController) {
 
         SectionHeader("About")
         Panel {
-            Text("AndroidVPS ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.titleMedium, color = TextPrimary)
+            Text("MORP VPS ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.titleMedium, color = TextPrimary)
             Spacer(Modifier.height(4.dp))
             Text(
                 "Debian runs under proot. proot and its loader are bundled from Homedroid (GPL-2.0-or-later). cloudflared is bundled from Cloudflare (Apache-2.0). The app itself is GPL-3.0.",
@@ -758,5 +758,5 @@ fun SettingsScreen(state: ServerState, controller: ServerController) {
 
 private fun copy(context: Context, text: String) {
     val clipboard = context.getSystemService(ClipboardManager::class.java)
-    clipboard.setPrimaryClip(ClipData.newPlainText("AndroidVPS", text))
+    clipboard.setPrimaryClip(ClipData.newPlainText("MORP VPS", text))
 }

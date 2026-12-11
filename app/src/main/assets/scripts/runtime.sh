@@ -1,5 +1,5 @@
 #!/bin/sh
-# AndroidVPS runtime manager. Runs inside Debian under proot as fake root.
+# MORP VPS runtime manager. Runs inside Debian under proot as fake root.
 # Usage: runtime.sh <kind> <install|uninstall|default> <version>
 set -e
 

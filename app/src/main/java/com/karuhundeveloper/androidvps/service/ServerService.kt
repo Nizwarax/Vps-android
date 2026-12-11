@@ -56,13 +56,13 @@ class ServerService : Service() {
         startForegroundCompat(buildNotification(controller.state.value))
 
         val power = getSystemService(PowerManager::class.java)
-        wakeLock = power.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "AndroidVPS:server").apply {
+        wakeLock = power.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "MORP VPS:server").apply {
             setReferenceCounted(false)
             acquire()
         }
         @Suppress("DEPRECATION")
         wifiLock = (applicationContext.getSystemService(WIFI_SERVICE) as WifiManager)
-            .createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "AndroidVPS:wifi")
+            .createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "MORP VPS:wifi")
             .apply {
                 setReferenceCounted(false)
                 acquire()
@@ -118,7 +118,7 @@ class ServerService : Service() {
         )
         return NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_server)
-            .setContentTitle("AndroidVPS")
+            .setContentTitle("MORP VPS")
             .setContentText(text)
             .setContentIntent(open)
             .setOngoing(true)

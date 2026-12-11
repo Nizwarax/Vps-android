@@ -2,7 +2,7 @@
 
 ## Overview
 
-AndroidVPS is a single Android application that embeds a Debian 12 arm64 userland and
+Vps-android is a single Android application that embeds a Debian 12 arm64 userland and
 runs it through proot. Everything the user installs lives inside app-private storage. The
 app is the supervisor, the control panel, and the terminal client.
 

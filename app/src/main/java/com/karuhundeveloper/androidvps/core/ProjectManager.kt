@@ -370,16 +370,16 @@ class ProjectManager(
         dir.mkdirs()
         val root = guestWebRoot(project)
         val php = if (project.runtime == ProjectRuntime.PHP) {
-            "\tphp_fastcgi unix//run/php/php-fpm.sock\n"
+            "	php_fastcgi unix//run/php/php-fpm.sock\n"
         } else {
             ""
         }
         val body = buildString {
             appendLine(":${project.port} {")
-            appendLine("\troot * $root")
-            appendLine("\tencode gzip")
+            appendLine("	root * $root")
+            appendLine("	encode gzip")
             append(php)
-            appendLine("\tfile_server")
+            appendLine("	file_server")
             appendLine("}")
         }
         File(dir, "avps-${project.slug}.caddy").writeText(body)
@@ -774,7 +774,7 @@ class ProjectManager(
     fun importManifest(text: String): String? {
         if (!rootfs.installed) return "Install Debian first."
         val imported = runCatching { parse(text) }
-            .getOrElse { return "That file is not a valid AndroidVPS manifest." }
+            .getOrElse { return "That file is not a valid MORP VPS manifest." }
         if (imported.isEmpty()) return "The manifest has no projects."
         if (imported.any { it.name.isBlank() || it.slug.isBlank() }) {
             return "The manifest has a project without a name or folder."

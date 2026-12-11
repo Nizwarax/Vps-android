@@ -187,7 +187,7 @@ class ScheduleManager(
     private fun runnerScript(job: ScheduledJob): String = buildString {
         val log = logPath(job)
         appendLine("#!/bin/sh")
-        appendLine("# AndroidVPS scheduled job: ${job.name.replace('\n', ' ')}")
+        appendLine("# MORP VPS scheduled job: ${job.name.replace('\n', ' ')}")
         appendLine("export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin")
         appendLine("L=${quote(log)}")
         appendLine("mkdir -p /root/.avps/logs/jobs")
@@ -200,7 +200,7 @@ class ScheduleManager(
     }
 
     private fun cronLine(job: ScheduledJob): String = buildString {
-        appendLine("# AndroidVPS scheduled job: ${job.name.replace('\n', ' ')}")
+        appendLine("# MORP VPS scheduled job: ${job.name.replace('\n', ' ')}")
         appendLine("# Managed by the app. Edits to this file are overwritten.")
         appendLine("${job.schedule} root /bin/sh ${quote("/root/.avps/jobs/avps-${job.id}.sh")}")
     }

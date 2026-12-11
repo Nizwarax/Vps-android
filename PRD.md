@@ -1,8 +1,8 @@
 # Product Requirements Document
 
-## AndroidVPS
+## Vps-android
 
-AndroidVPS turns an Android phone or tablet into a small, self-contained Linux hosting
+Vps-android turns an Android phone or tablet into a small, self-contained Linux hosting
 panel. It runs a Debian userland under proot, supervises web and database processes, and
 lets the user install language runtimes and publish services through a Cloudflare Tunnel —
 without root, Termux, aaPanel, systemd, or Docker.
@@ -16,7 +16,7 @@ without root, Termux, aaPanel, systemd, or Docker.
 
 Phones are powerful, always-on computers, but there is no friendly way to use one as a
 small server. Existing options require root, a terminal emulator, a desktop Linux
-distribution, or a separate VPS. AndroidVPS aims to make the phone a first-class hosting
+distribution, or a separate VPS. Vps-android aims to make the phone a first-class hosting
 target: install once, start services, add projects, and publish them.
 
 ## Target users

@@ -340,5 +340,5 @@ private fun DbField(
 
 private fun copyText(context: Context, text: String) {
     val clipboard = context.getSystemService(ClipboardManager::class.java)
-    clipboard.setPrimaryClip(ClipData.newPlainText("AndroidVPS", text))
+    clipboard.setPrimaryClip(ClipData.newPlainText("MORP VPS", text))
 }

@@ -98,7 +98,7 @@ keytool -genkeypair -v \
   -alias androidvps \
   -keyalg RSA -keysize 4096 -validity 10000 \
   -storetype PKCS12 -storepass "$STORE_PASSWORD" -keypass "$STORE_PASSWORD" \
-  -dname "CN=AndroidVPS, OU=Mobile, O=Karuhun Developer, L=Jakarta, C=ID"
+  -dname "CN=Vps-android, OU=Mobile, O=Karuhun Developer, L=Jakarta, C=ID"
 ```
 
 Base64 encode it:

@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "AndroidVPS"
+rootProject.name = "Vps-android"
 include(":app")

@@ -28,7 +28,7 @@ Open **Services → Logs** for that service. Common causes:
 ## Services die when the screen is off
 
 1. Disable battery optimisation in Settings.
-2. Disable vendor battery savers for AndroidVPS.
+2. Disable vendor battery savers for Vps-android.
 3. Raise the phantom process limit (Android 12+):
 
 ```sh
@@ -87,7 +87,7 @@ If the server answers with `Permission denied (publickey)`:
 
 ## The app was force-stopped and ports are still open
 
-AndroidVPS sweeps same-uid processes at launch. If a port is still busy, force-stop the
+Vps-android sweeps same-uid processes at launch. If a port is still busy, force-stop the
 app, wait a few seconds, and reopen it. As a last resort, reboot the phone.
 
 ## The APK will not install
@@ -100,7 +100,7 @@ app, wait a few seconds, and reopen it. As a last resort, reboot the phone.
 
 Debian configures root with the `unix_socket` plugin, which checks the kernel's peer uid.
 proot reports uid 0 inside the guest, but the kernel still sees the Android app uid, so
-root login over the socket fails. AndroidVPS creates a local `avps` admin account instead:
+root login over the socket fails. Vps-android creates a local `avps` admin account instead:
 
 ```sh
 mariadb --defaults-extra-file=/root/.avps/mariadb.cnf
@@ -143,8 +143,8 @@ psql -h 127.0.0.1 -U avps -d postgres
 
 ## The in-app update does not install
 
-- Allow **Install unknown apps** for AndroidVPS when prompted.
-- Releases from v0.6.0 onwards are signed with the AndroidVPS release key. They upgrade each
+- Allow **Install unknown apps** for Vps-android when prompted.
+- Releases from v0.6.0 onwards are signed with the Vps-android release key. They upgrade each
   other, but not the debug-signed v0.5.0 build. Export a project backup, uninstall the old
   app, and install v0.6.0 once.
 - If the installer reports a signature mismatch, the installed app came from a different
