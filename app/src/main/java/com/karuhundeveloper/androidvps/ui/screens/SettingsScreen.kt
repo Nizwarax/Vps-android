@@ -668,8 +668,8 @@ fun SettingsScreen(state: ServerState, controller: ServerController) {
                                     Intent.ACTION_VIEW,
                                     Uri.parse(
                                         latest?.let {
-                                            "https://github.com/bayurifkialghifari/android-vps/releases/tag/${it.tag}"
-                                        } ?: "https://github.com/bayurifkialghifari/android-vps/releases",
+                                            "https://github.com/Nizwarax/Vps-android/releases/tag/${it.tag}"
+                                        } ?: "https://github.com/Nizwarax/Vps-android/releases",
                                     ),
                                 ),
                             )
