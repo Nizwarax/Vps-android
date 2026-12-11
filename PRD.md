@@ -146,7 +146,7 @@ target: install once, start services, add projects, and publish them.
   hand it to the system installer.
 - Show the changelog from GitHub with a bundled offline fallback.
 - Never download an APK from an untrusted host: releases and assets must come from
-  `github.com/bayurifkialghifari/android-vps`.
+  `github.com/Nizwarax/Vps-android`.
 
 ## Non-functional requirements
 

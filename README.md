@@ -59,7 +59,7 @@ A Debian server that lives inside an Android app. No root, no Termux, no aaPanel
 
 ## Install
 
-Download the APK from [Releases](https://github.com/bayurifkialghifari/android-vps/releases)
+Download the APK from [Releases](https://github.com/Nizwarax/Vps-android/releases)
 and sideload it, or build it yourself.
 
 Releases from v0.6.0 are signed with the AndroidVPS release key. If you are on a
