@@ -4,11 +4,29 @@ All notable changes to AndroidVPS are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
-## [0.6.0] - 2026-12-02
+## [1.1.0] - 2026-12-11
+
+### Changed
+
+- Promoted the release series to `1.1.0` with persistent release signing via GitHub
+  Actions secrets (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, and
+  `KEY_PASSWORD`) so updates can be installed without uninstalling previous signed
+  builds.
+- Kept the 4096-bit RSA signing key (`alias: androidvps`) and SHA-256 certificate
+  fingerprint `2F:7D:A9:80:3A:74:D9:88:C6:4B:51:F5:EF:44:92:6F:0C:EB:99:F0:C8:E8:1B:E8:66:47:09:38:5F:0E:E7:BD`.
+
+### Notes
+
+- If you are upgrading from an earlier signed release that used the same keystore
+  and SHA-256 fingerprint, you can install the new APK directly over the existing app.
+- If you previously installed a debug-signed build (`v0.5.0` or older), back up your
+  projects, databases, and diagnostics first before reinstalling with the release key.
+
+## [1.0.0] - 2026-12-11
 
 ### Added
 
-- **Signed release APK.** The release workflow now decodes the release keystore from
+- **Signed release APK.** The release workflow decodes the release keystore from
   GitHub secrets and builds `androidvps-v<version>.apk` with a dedicated 4096-bit RSA key
   instead of publishing a debug-signed fallback.
 - Local release builds read the gitignored `keystore.properties`, so
@@ -18,215 +36,13 @@ All notable changes to AndroidVPS are documented here. The format follows
 
 ### Changed
 
-- App version is now 0.6.0 (versionCode 9).
+- Promoted the release baseline to `1.0.0`.
 
 ### Notes
 
-- This is the first signed build. Installs from v0.5.0 or older are debug-signed, so they
-  cannot be upgraded in place. Export diagnostics and a project backup, uninstall the old
-  app, then install v0.6.0. Uninstalling deletes Debian, projects, and databases.
-- Back up `keystore/release.jks` and `keystore.properties` somewhere safe. Losing them
-  prevents future updates to the installed app.
+- Back up `KEYSTORE_BASE64`, `keystore/release.jks`, and `keystore.properties` somewhere
+  safe. Losing the signing key prevents future in-place updates to installed APKs.
 
-## [0.5.0] - 2026-12-02
-
-### Added
-
-- **PostgreSQL is now supervised** like the rest of the stack. Install it from Runtimes and
-  it starts and stops with the server on `127.0.0.1:5432`.
-- The installer initializes the cluster directly with `initdb` as the `postgres` user,
-  writes the loopback configuration, starts PostgreSQL once to create an `avps` superuser,
-  and stores its credentials in `/root/.avps/postgres.cnf` (mode 600). `/root/.pgpass`
-  lets `psql` connect without a password prompt.
-- proot now runs with `--sysvipc`, which provides the System V shared memory and semaphores
-  PostgreSQL needs on Android.
-- PHP installs bundle `php-pgsql`, so PDO can reach PostgreSQL from projects.
-- Diagnostics export now includes MariaDB/PostgreSQL install and cluster state.
-
-### Changed
-
-- PostgreSQL shows as **Working** instead of beta in the runtime list and documentation.
-- Accessibility: segmented tabs expose a tab role, icon buttons and toggles have
-  descriptive labels for TalkBack, primary touch targets are at least 48 dp, and tab
-  labels no longer clip at larger system font sizes.
-- App version is now 0.5.0 (versionCode 8).
-
-### Notes
-
-- MySQL 8 was evaluated and deferred: Oracle's MySQL APT repository publishes only
-  `amd64`/`i386` packages for Debian, so there is no supported arm64 install path for
-  Android devices. MariaDB remains the MySQL-compatible option.
-- Releases stay debug-signed for now. The signing pipeline is deferred until a release
-  keystore is available, because changing signatures forces a reinstall.
-
-## [0.4.1] - 2026-12-02
-
-### Added
-
-- **Scheduled jobs**: a new Services → Schedules tab runs cron commands inside Debian.
-  Each job has a name, a five-field cron schedule, a command, and a working directory.
-  Presets cover every minute, every five minutes, hourly, daily, weekly, and monthly.
-- Jobs can be paused, run on demand, and inspected through a per-job output log.
-- Debian's `cron` package is installed on demand and supervised with the rest of the stack;
-  it starts and stops with the server and rereads `/etc/cron.d` automatically.
-- `cron` is part of the stack installer for new installs.
-
-### Changed
-
-- App version is now 0.4.1 (versionCode 7).
-
-## [0.4.0] - 2026-12-02
-
-### Added
-
-- Disk usage per project, measured with `du` inside Debian, plus a total on the Projects
-  header.
-- Size-based log rotation for worker and nginx logs (2 MB per file, one previous file kept).
-- Project manifest export and import in Settings → Projects.
-- Backup and restore in Settings → Backups: one `.tar.gz` with project folders, the manifest,
-  and MariaDB dumps. `node_modules`, `vendor`, and `.git` are skipped; restore merges files and
-  reimports the manifest.
-
-### Fixed
-
-- SSH key authentication failed with `Permission denied (publickey)` because sshd's
-  `StrictModes` check rejects an `authorized_keys` owned by the Android app uid under proot.
-  sshd now runs with `StrictModes=no`.
-
-### Changed
-
-- App version is now 0.4.0 (versionCode 6).
-
-## [0.3.1] - 2026-12-02
-
-### Added
-
-- PHP installs now bundle Composer: every `php<version>` install runs the checksum-verified
-  Composer installer, so `composer` is ready for Laravel and other projects.
-- **Use this tunnel for the connector** reads the selected tunnel's token through the Cloudflare
-  API and restarts `cloudflared` with it, instead of copying the token from the dashboard.
-- The tunnel list refreshes every 15 seconds while the Tunnel screen is open, so connector
-  status no longer stays stuck on an old `down` snapshot.
-
-### Changed
-
-- App version is now 0.3.1 (versionCode 5).
-
-## [0.3.0] - 2026-12-02
-
-### Added
-
-- Cloudflare route management from the app: connect a scoped API token, pick the tunnel,
-  and edit hostname → local port routes without opening the dashboard.
-- Tunnel ingress is read from Cloudflare and written back on **Apply routes**, so existing
-  dashboard routes appear in the app and are preserved.
-- DNS CNAME records are created, updated, and removed automatically for each route.
-- Per-route **Test** probes the local port and the public HTTPS hostname.
-- Multiple hostnames can point at the same project port.
-- The API token is stored in EncryptedSharedPreferences and is never written to logs.
-
-### Changed
-
-- The Tunnel screen now has a connector-token panel and a separate route-management panel.
-- Removed routes delete their Cloudflare DNS record on the next apply.
-- Database and admin ports (`2019`, `3306`, `5432`) are rejected by route validation.
-- App version is now 0.3.0 (versionCode 4).
-
-## [0.2.1] - 2026-12-02
-
-### Added
-
-- Base CLI tools in the stack: `sudo`, `curl`, `wget`, `nano`, `git`, `unzip`, `zip`,
-  `xz`, `less`, and `procps`.
-- Screenshots of every main screen in `README.md`.
-
-### Changed
-
-- App version is now 0.2.1 (versionCode 3).
-
-## [0.2.0] - 2026-12-02
-
-### Added
-
-- Runtime manager UI with install, remove, and default selection.
-- PHP multi-version support through the Sury repository.
-- Node versions through nvm, with PM2 installed on the first version.
-- Go through official arm64 tarballs in a GVM-style layout.
-- Optional Python through uv.
-- Caddy as an alternative web server.
-- MariaDB, PostgreSQL, OpenSSH, and Supervisor installers.
-- SSH server toggle, configurable port, and optional password authentication.
-- System metrics: CPU, RAM, swap, storage, network rates and totals.
-- 60-second CPU sparkline and process count.
-- Project manager: create PHP, static, Node, Python, Go, and worker projects with a
-  runtime version, port, and process mode.
-- Generated nginx and Caddy vhosts per site project, reloaded without restarting.
-- Direct process mode for Node, Python, and Go projects.
-- PM2 mode for Node projects using the versioned `pm2-runtime`.
-- Supervisor mode for workers, with generated program blocks, restart policy, and logs.
-- Project editing: change name, version, mode, port, web root, and start command in place.
-  Saving stops the old process tree and starts the new configuration; workers are
-  restarted through `supervisorctl` so the new command takes effect immediately.
-- Custom project commands with `{port}`, `{host}`, `{webroot}`, and `PHP_BIN`, including
-  `npm run dev`, `pnpm run dev`, and `php artisan serve`.
-- Runtime installs scroll to the live operation log and show which version is installing.
-- PHP 8.5 and 8.6 in the version catalog.
-- Depth-1 `git clone` into a new project folder.
-- Six-tab layout with a dedicated Projects screen.
-- In-app update check against GitHub Releases, with APK size, progress, SHA-256
-  verification, and a system installer hand-off.
-- Changelog viewer in Settings, fetched from GitHub with a bundled offline fallback.
-- MariaDB database manager: create and drop databases and app users, generate passwords,
-  and copy connection URLs.
-- HTTP health probes on project cards, showing the status code and latency.
-- MariaDB local admin bootstrap, because Debian's `unix_socket` root login cannot work
-  through proot's uid mapping.
-- English product, design, Android, terminal, runtime, project, tunnel, build, and
-  troubleshooting documentation.
-- GitHub Actions CI and tag-release workflows.
-
-### Changed
-
-- nginx now reaches PHP through a stable socket symlink, so switching the default PHP
-  version does not require editing nginx.
-- PHP-FPM runs with `-R` because proot reports uid 0.
-- The terminal hides the bottom navigation bar while the keyboard is open.
-- The terminal input uses a single `imePadding()` and brings itself into view on focus.
-- The About screen now states the correct proot license (GPL-2.0-or-later).
-- Services now has Processes, Runtimes, and Databases segments.
-- Removing MariaDB or PostgreSQL no longer runs `apt-get autoremove`, which could delete
-  unrelated packages such as PHP extensions.
-- App version is now 0.2.0 (versionCode 2).
-
-### Fixed
-
-- Keyboard dead space in the terminal.
-- Stale PHP socket after changing the default version.
-- Services not stopping their whole process tree.
-- Orphan processes surviving a force-stop, including proot tracees whose `/proc` status is
-  hidden.
-- A stopped project leaving its port bound by an old process.
-- PHP-FPM refusing to start as root.
-- CPU and network metrics being unavailable because Android blocks `/proc/stat` and
-  `/proc/net/dev`.
-- MariaDB `Access denied for user 'root'@'localhost'` under proot.
-- MariaDB installs not appearing in Services until the app restarted.
-
-## [0.1.0] - 2026-12-02
-
-### Added
-
-- Initial public release.
-- Debian 12 arm64 installation.
-- nginx, PHP 8.2, Node.js, SQLite stack.
-- Optional MariaDB.
-- Foreground service with wake locks.
-- Terminal with a real PTY.
-- Cloudflare Tunnel token mode.
-- Diagnostics export.
-- GPL-3.0 license and third-party notices.
-
-[Unreleased]: https://github.com/bayurifkialghifari/android-vps/compare/v0.2.1...HEAD
-[0.2.1]: https://github.com/bayurifkialghifari/android-vps/releases/tag/v0.2.1
-[0.2.0]: https://github.com/bayurifkialghifari/android-vps/releases/tag/v0.2.0
-[0.1.0]: https://github.com/bayurifkialghifari/android-vps/releases/tag/v0.1.0
+[Unreleased]: https://github.com/Nizwarax/Vps-android/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Nizwarax/Vps-android/releases/tag/v1.1.0
+[1.0.0]: https://github.com/Nizwarax/Vps-android/releases/tag/v1.0.0
