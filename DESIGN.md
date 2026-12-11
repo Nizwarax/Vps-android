@@ -240,7 +240,7 @@ connected connector, so no restart is needed.
 
 ## Updates
 
-`Updater` reads `https://api.github.com/repos/bayurifkialghifari/android-vps/releases`.
+`Updater` reads `https://api.github.com/repos/Nizwarax/Vps-android/releases`.
 Only non-prerelease releases with an APK asset are offered. The APK is downloaded into the
 app cache, its size is checked, and the SHA-256 digest GitHub reports for the asset is
 verified before the system installer is opened. A release APK must be signed with the same
