@@ -81,7 +81,7 @@ jobs:
               -keypass "$KEY_PASS" \
               -alias "$ALIAS" \
               -keyalg RSA \
-              -keysize 2048 \
+              -keysize 4096 \
               -validity 10000 \
               -dname "CN=AndroidVPS, OU=Release, O=AndroidVPS, L=Jakarta, S=Lampung, C=ID"
           fi
@@ -92,6 +92,18 @@ jobs:
             echo "alias=$ALIAS"
             echo "key_pass=$KEY_PASS"
           } >> "$GITHUB_OUTPUT"
+
+      - name: Save base64 keystore to artifact
+        if: secrets.KEYSTORE_BASE64 == ''
+        run: base64 -w 0 "$RUNNER_TEMP/release.jks" > "$RUNNER_TEMP/KEYSTORE_BASE64.txt"
+
+      - name: Upload keystore base64 artifact
+        if: secrets.KEYSTORE_BASE64 == ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: androidvps-keystore-base64
+          path: ${{ runner.temp }}/KEYSTORE_BASE64.txt
+          if-no-files-found: ignore
 
       - name: Build signed release
         env:
