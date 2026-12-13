@@ -4,12 +4,19 @@ All notable changes to Vps-android are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.2]
+
+### Fixed
+
+- Home header and in-app changelog now read MORP VPS everywhere.
+- Debian guest hostname is now morp-vps.
+- Package ID, launcher icon, features, and release signing key are unchanged.
+
 ## [1.2.1]
 
 ### Fixed
 
-- Replaced the old ANDROIDVPS home header with the MORP VPS app-name resource.
-- Preserved the existing launcher icon, features, package ID, and release signing key.
+- Home screen header now uses the MORP VPS app name.
 
 ## [1.1.0] - 2026-12-11
 

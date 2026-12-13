@@ -147,7 +147,7 @@ class Rootfs(private val ctx: Context, private val paths: Paths) {
         }
         File(root, "etc/hosts").let {
             it.delete()
-            it.writeText("127.0.0.1 localhost\n::1 localhost\n127.0.1.1 androidvps\n")
+            it.writeText("127.0.0.1 localhost\n::1 localhost\n127.0.1.1 morp-vps\n")
         }
         File(root, "etc/apt/apt.conf.d/99androidvps").writeText(
             """
