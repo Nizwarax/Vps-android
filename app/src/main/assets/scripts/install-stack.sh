@@ -127,7 +127,7 @@ const started = Date.now();
 http.createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': 'application/json' });
   res.end(JSON.stringify({
-    app: 'androidvps',
+    app: 'morp-vps',
     runtime: 'node ' + process.version,
     uptime: Math.round((Date.now() - started) / 1000)
   }, null, 2));
@@ -141,7 +141,7 @@ if [ "$AVPS_MARIADB" = "1" ]; then
     if [ ! -d /var/lib/mysql/mysql ]; then
       mariadb-install-db --user=root --datadir=/var/lib/mysql --skip-test-db || true
     fi
-    cat > /etc/mysql/mariadb.conf.d/99-androidvps.cnf <<'EOF'
+    cat > /etc/mysql/mariadb.conf.d/99-morp-vps.cnf <<'EOF'
 [mysqld]
 bind-address = 127.0.0.1
 innodb_use_native_aio = 0

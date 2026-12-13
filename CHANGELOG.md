@@ -4,6 +4,13 @@ All notable changes to Vps-android are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.3]
+
+### Changed
+
+- Every user-visible name now reads MORP VPS: theme, app class, backup/projects file names, HTTP user agent, and Debian hostname.
+- Package ID, signing key, data directories (`/root/.avps`), and MariaDB config keys are unchanged so updates and existing backups keep working.
+
 ## [1.2.2]
 
 ### Fixed

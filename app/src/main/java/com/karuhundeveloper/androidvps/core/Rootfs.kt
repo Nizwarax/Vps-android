@@ -149,7 +149,7 @@ class Rootfs(private val ctx: Context, private val paths: Paths) {
             it.delete()
             it.writeText("127.0.0.1 localhost\n::1 localhost\n127.0.1.1 morp-vps\n")
         }
-        File(root, "etc/apt/apt.conf.d/99androidvps").writeText(
+        File(root, "etc/apt/apt.conf.d/99morp-vps").writeText(
             """
             |Acquire::http::Pipeline-Depth "0";
             |Acquire::Retries "3";

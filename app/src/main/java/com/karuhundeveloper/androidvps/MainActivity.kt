@@ -9,7 +9,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.karuhundeveloper.androidvps.core.ServerController
 import com.karuhundeveloper.androidvps.ui.AppRoot
-import com.karuhundeveloper.androidvps.ui.theme.AndroidVpsTheme
+import com.karuhundeveloper.androidvps.ui.theme.MorpVpsTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -18,9 +18,9 @@ class MainActivity : ComponentActivity() {
             statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
         )
-        val controller = (application as AndroidVpsApp).controller
+        val controller = (application as MorpVpsApp).controller
         setContent {
-            AndroidVpsTheme {
+            MorpVpsTheme {
                 AppRoot(controller)
             }
         }
@@ -29,7 +29,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        handleIntent(intent, (application as AndroidVpsApp).controller)
+        handleIntent(intent, (application as MorpVpsApp).controller)
     }
 
     /** Test hooks used from adb; a normal launch carries no extras. */

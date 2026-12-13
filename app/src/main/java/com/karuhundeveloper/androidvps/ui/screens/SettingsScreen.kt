@@ -184,7 +184,7 @@ fun SettingsScreen(state: ServerState, controller: ServerController) {
                         append(", ${bytes(result.bytes)}. Choose where to save it.")
                     }
                     backupBusy = false
-                    saveBackup.launch("Vps-android-backup.tar.gz")
+                    saveBackup.launch("morp-vps-backup.tar.gz")
                 },
                 onFailure = {
                     backupBusy = false
@@ -362,7 +362,7 @@ fun SettingsScreen(state: ServerState, controller: ServerController) {
             )
             Spacer(Modifier.height(6.dp))
             Row {
-                TextButton(onClick = { exportManifest.launch("Vps-android-projects.json") }) {
+                TextButton(onClick = { exportManifest.launch("morp-vps-projects.json") }) {
                     Text("Export", color = Accent)
                 }
                 TextButton(

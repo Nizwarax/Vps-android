@@ -35,7 +35,7 @@ private val AppShapes = Shapes(
 )
 
 @Composable
-fun AndroidVpsTheme(content: @Composable () -> Unit) {
+fun MorpVpsTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = AppColors,
         typography = AppTypography,

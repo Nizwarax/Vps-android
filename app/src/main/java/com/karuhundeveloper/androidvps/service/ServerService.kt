@@ -14,7 +14,7 @@ import android.os.IBinder
 import android.os.PowerManager
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
-import com.karuhundeveloper.androidvps.AndroidVpsApp
+import com.karuhundeveloper.androidvps.MorpVpsApp
 import com.karuhundeveloper.androidvps.MainActivity
 import com.karuhundeveloper.androidvps.R
 import com.karuhundeveloper.androidvps.core.ServerController
@@ -51,7 +51,7 @@ class ServerService : Service() {
 
     override fun onCreate() {
         super.onCreate()
-        controller = (application as AndroidVpsApp).controller
+        controller = (application as MorpVpsApp).controller
         createChannel()
         startForegroundCompat(buildNotification(controller.state.value))
 

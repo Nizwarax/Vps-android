@@ -3,7 +3,7 @@ package com.karuhundeveloper.androidvps
 import android.app.Application
 import com.karuhundeveloper.androidvps.core.ServerController
 
-class AndroidVpsApp : Application() {
+class MorpVpsApp : Application() {
     lateinit var controller: ServerController
         private set
 

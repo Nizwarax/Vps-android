@@ -206,7 +206,7 @@ EOF
         if [ ! -d /var/lib/mysql/mysql ]; then
           mariadb-install-db --user=root --datadir=/var/lib/mysql --skip-test-db || true
         fi
-        cat > /etc/mysql/mariadb.conf.d/99-androidvps.cnf <<'EOF'
+        cat > /etc/mysql/mariadb.conf.d/99-morp-vps.cnf <<'EOF'
 [mysqld]
 bind-address = 127.0.0.1
 innodb_use_native_aio = 0
