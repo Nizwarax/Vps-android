@@ -1,6 +1,42 @@
-# Vps-android
+<div align="center">
 
-A Debian server that lives inside an Android app. No root, no Termux, no aaPanel.
+# MORP VPS
+
+**A full Debian 12 server that lives inside an Android app.**
+No root. No Termux. No aaPanel.
+
+[![Latest release](https://img.shields.io/github/v/release/Nizwarax/Vps-android?style=for-the-badge&color=2ea043)](https://github.com/Nizwarax/Vps-android/releases)
+[![Android](https://img.shields.io/badge/Android-10%2B%20(API%2029)-3ddc84?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com/about/versions/10)
+[![Debian](https://img.shields.io/badge/Debian-12%20(arm64)-d70a53?style=for-the-badge&logo=debian&logoColor=white)](https://www.debian.org/releases/bookworm/)
+[![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7f52ff?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)](LICENSE)
+
+Turn your spare phone into a self-hosted VPS — nginx, PHP, Node, databases,
+SSH and a Cloudflare Tunnel, all supervised from one app.
+
+</div>
+
+<table align="center">
+<tr>
+<td><img src="docs/screenshots/home.png" width="220" alt="MORP VPS home — CPU, RAM, storage and network monitoring"></td>
+<td><img src="docs/screenshots/projects.png" width="220" alt="Projects with runtime, port and health status"></td>
+<td><img src="docs/screenshots/terminal.png" width="220" alt="Full PTY terminal inside Debian"></td>
+</tr>
+</table>
+
+<div align="center">
+<a href="#install"><b>Install</b></a> ·
+<a href="#what-works"><b>Features</b></a> ·
+<a href="#first-run"><b>First run</b></a> ·
+<a href="#build"><b>Build</b></a> ·
+<a href="#documentation"><b>Docs</b></a> ·
+<a href="#screenshots"><b>Screenshots</b></a> ·
+<a href="#license"><b>License</b></a>
+</div>
+
+---
+
+## How it works
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
